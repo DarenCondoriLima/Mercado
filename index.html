@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2f6b3a">
+<title>Mercado</title>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<style>
+:root{--bg:#f6f3ea;--card:#fffdf7;--ink:#26301f;--mute:#7a8070;--line:#e4dfcf;--green:#2f6b3a;--green2:#e4efdc;--red:#b4452c;--red2:#f7e3dc;--gold:#c58a1b;--gold2:#faf0d6;--r:14px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:84px}
+header{position:sticky;top:0;z-index:5;background:var(--green);color:#fff;padding:10px 14px;padding-top:max(10px,env(safe-area-inset-top))}
+.top{display:flex;justify-content:space-between;align-items:center}
+header h1{margin:0;font-size:18px}
+.resumen{display:flex;gap:6px;margin-top:8px;font-size:11px}
+.resumen div{flex:1;background:rgba(255,255,255,.15);border-radius:10px;padding:5px 8px}
+.resumen b{display:block;font-size:15px}
+.layout{max-width:1000px;margin:0 auto;padding:12px;display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:900px){.layout{grid-template-columns:1fr 320px;align-items:start}#panelPend{position:sticky;top:110px;display:block!important;position:sticky}#btnPend{display:none}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:12px}
+.card h2{margin:0 0 10px;font-size:15px}
+label{display:block;font-size:12px;color:var(--mute);margin:8px 0 3px}
+input,select{width:100%;font-size:17px;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font-family:inherit}
+input:focus,select:focus{outline:2px solid var(--green);border-color:var(--green)}
+.fila{display:flex;gap:8px}.fila>*{flex:1;min-width:0}
+button{font-family:inherit;font-size:16px;border:0;border-radius:10px;padding:13px 16px;background:var(--green);color:#fff;font-weight:600;cursor:pointer}
+button.sec{background:var(--green2);color:var(--green)}
+button.rojo{background:var(--red2);color:var(--red)}
+button.chico{padding:6px 10px;font-size:13px}
+button.full{width:100%;margin-top:12px}
+.hint{font-size:13px;margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--gold2);display:none;line-height:1.4}
+.hint.show{display:block}
+.sube{color:var(--red);font-weight:700}.baja{color:var(--green);font-weight:700}
+.item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border:0}
+.item .n{font-weight:600}.item .s{font-size:12px;color:var(--mute)}
+.monto{font-weight:700;white-space:nowrap;text-align:right}
+.chk{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+.chk input{width:24px;height:24px;flex:none}
+.chk.ok span{text-decoration:line-through;color:var(--mute)}
+.chk span{flex:1;font-size:16px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:6}
+nav button{flex:1;background:none;color:var(--mute);border-radius:0;padding:10px 2px;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav button span{font-size:20px}
+nav button.on{color:var(--green)}
+.vista{display:none}.vista.on{display:block}
+#panelPend{display:none}
+#panelPend.abierto{display:block;position:fixed;inset:0;z-index:20;background:var(--bg);overflow:auto;padding:12px;padding-top:max(12px,env(safe-area-inset-top))}
+@media(min-width:900px){#panelPend.abierto{position:sticky;inset:auto;padding:0;overflow:visible}}
+.sug{display:none;border:1px solid var(--line);border-radius:10px;background:#fff;margin-top:4px;max-height:210px;overflow:auto}
+.sug.show{display:block}
+.sug div{padding:12px;border-bottom:1px solid var(--line);font-size:16px}
+.sug div:last-child{border:0}
+.sug div:active{background:var(--green2)}
+.sug .nuevo{color:var(--green);font-weight:600}
+.toggle{display:flex;gap:0;margin-top:8px}
+.toggle button{flex:1;border-radius:0;background:var(--green2);color:var(--green);padding:9px;font-size:14px}
+.toggle button:first-child{border-radius:10px 0 0 10px}.toggle button:last-child{border-radius:0 10px 10px 0}
+.toggle button.on{background:var(--green);color:#fff}
+.badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:99px;background:var(--green2);color:var(--green)}
+.badge.r{background:var(--red2);color:var(--red)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:6px 4px;border-bottom:1px solid var(--line)}
+.vacio{text-align:center;color:var(--mute);padding:14px;font-size:14px}
+#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:99px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:30;max-width:90%}
+#toast.show{opacity:1}
+details summary{cursor:pointer;font-weight:600;padding:8px 0}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="top">
+    <h1>🛒 Mercado</h1>
+    <button id="btnPend" class="sec chico" onclick="togglePend()">📝 Pendientes <b id="cntPend">0</b></button>
+  </div>
+  <div class="resumen">
+    <div>Presupuesto<b id="rPres">S/ 0</b></div>
+    <div>Gastado<b id="rGast">S/ 0</b></div>
+    <div>Externo<b id="rExt">S/ 0</b></div>
+    <div>Queda<b id="rQueda">S/ 0</b></div>
+  </div>
+</header>
+
+<div class="layout">
+<main>
+
+<!-- COMPRAR -->
+<section id="v-comprar" class="vista on">
+  <div class="card">
+    <h2>Salida actual <span id="salidaFecha" class="badge"></span></h2>
+    <div class="fila">
+      <div><label>Presupuesto (S/)</label><input id="presInput" type="number" inputmode="decimal" step="any" placeholder="200"></div>
+      <div style="flex:0 0 auto;align-self:end"><button class="sec" onclick="nuevaSalida()">Nueva salida</button></div>
+    </div>
+  </div>
+
+  <div class="card" id="cardHoy" style="display:none">
+    <h2>📅 Lista de hoy</h2>
+    <div id="listaHoy"></div>
+  </div>
+
+  <div class="card">
+    <h2>Agregar compra</h2>
+    <label>Producto</label>
+    <input id="producto" autocomplete="off" placeholder="Papa, cebolla..." oninput="onProd()" onfocus="onProd()">
+    <div id="sug" class="sug"></div>
+    <div class="fila">
+      <div><label>Peso en kg (opcional)</label><input id="peso" type="number" inputmode="decimal" step="any" placeholder="2.5" oninput="updateHint()"></div>
+      <div><label id="lblPrecio">Precio total (S/)</label><input id="precio" type="number" inputmode="decimal" step="any" placeholder="5.00" oninput="updateHint()"></div>
+    </div>
+    <div class="toggle">
+      <button id="mTotal" class="on" onclick="setModo('total')">Precio total</button>
+      <button id="mKg" onclick="setModo('kg')">Precio por kg</button>
+    </div>
+    <div id="hint" class="hint"></div>
+    <button class="full" onclick="agregarCompra()">Agregar</button>
+  </div>
+
+  <div class="card">
+    <h2>Compras de esta salida</h2>
+    <div id="listaCompras"></div>
+  </div>
+</section>
+
+<!-- LISTAS POR FECHA -->
+<section id="v-listas" class="vista">
+  <div class="card">
+    <h2>Nueva lista de compras</h2>
+    <label>¿Para qué fecha?</label>
+    <input id="listaFecha" type="date">
+    <label>Nombre (opcional)</label>
+    <input id="listaNombre" placeholder="Ej: Mercado del sábado" onkeydown="if(event.key==='Enter')crearLista()">
+    <button class="full" onclick="crearLista()">Crear lista</button>
+  </div>
+  <div id="listasCont"></div>
+</section>
+
+<!-- EXTERNO -->
+<section id="v-externo" class="vista">
+  <div class="card">
+    <h2>Gasto externo (pagado con el efectivo)</h2>
+    <p style="font-size:13px;color:var(--mute);margin:0 0 6px">No cuenta como gasto del mercado. Es lo que hay que reponer.</p>
+    <label>¿En qué se gastó?</label>
+    <input id="extDesc" placeholder="Pasaje, bolsa, etc.">
+    <label>Monto (S/)</label>
+    <input id="extMonto" type="number" inputmode="decimal" step="any" placeholder="5">
+    <button class="full" onclick="agregarExterno()">Anotar gasto externo</button>
+  </div>
+  <div class="card">
+    <h2>Externos de esta salida · <span id="extTotal">S/ 0.00</span></h2>
+    <div id="listaExt"></div>
+  </div>
+  <div class="card">
+    <h2>Por reponer (todas las salidas)</h2>
+    <div id="reponer"></div>
+  </div>
+</section>
+
+<!-- HISTORIAL -->
+<section id="v-historial" class="vista">
+  <div class="card">
+    <h2>Precios por producto</h2>
+    <div style="overflow-x:auto"><table id="tPrecios"></table></div>
+  </div>
+  <div class="card">
+    <h2>Salidas anteriores</h2>
+    <div id="listaSalidas"></div>
+  </div>
+</section>
+
+<!-- DATOS -->
+<section id="v-datos" class="vista">
+  <div class="card">
+    <h2>Exportar</h2>
+    <button class="full" onclick="exportJSON()">⬇ Descargar JSON (respaldo)</button>
+    <button class="full sec" onclick="exportXLSX()">⬇ Descargar Excel (informe)</button>
+  </div>
+  <div class="card">
+    <h2>Importar</h2>
+    <p style="font-size:13px;color:var(--mute);margin:0">Sirve para pasar los datos del celular a la computadora. Acepta el JSON o el Excel que descargaste aquí.</p>
+    <button class="full sec" onclick="pedirArchivo('merge')">⬆ Importar y combinar</button>
+    <button class="full rojo" onclick="pedirArchivo('replace')">⬆ Importar y reemplazar todo</button>
+    <input id="archivo" type="file" accept=".json,.xlsx,.xls" style="display:none" onchange="importar(this)">
+  </div>
+  <div class="card">
+    <h2>Zona de peligro</h2>
+    <button class="rojo full" onclick="borrarTodo()">Borrar todos los datos</button>
+  </div>
+  <p class="vacio">Los datos se guardan solo en este navegador. Descarga el JSON de vez en cuando como respaldo.</p>
+</section>
+
+</main>
+
+<!-- PENDIENTES (siempre al costado en pantalla grande) -->
+<aside id="panelPend">
+  <div class="card">
+    <div class="top"><h2>📝 Pendientes</h2><button class="sec chico" onclick="togglePend()" id="cerrarPend">Cerrar</button></div>
+    <div class="fila">
+      <input id="pendTxt" placeholder="Agregar pendiente..." onkeydown="if(event.key==='Enter')agregarPend()">
+      <button style="flex:0 0 auto" onclick="agregarPend()">+</button>
+    </div>
+    <div id="listaPend" style="margin-top:8px"></div>
+    <button class="sec chico" style="margin-top:10px" onclick="limpiarHechos()">Quitar los marcados</button>
+  </div>
+</aside>
+</div>
+
+<nav>
+  <button class="on" data-v="comprar" onclick="ir('comprar')"><span>🛒</span>Comprar</button>
+  <button data-v="listas" onclick="ir('listas')"><span>📅</span>Listas</button>
+  <button data-v="externo" onclick="ir('externo')"><span>💸</span>Externo</button>
+  <button data-v="historial" onclick="ir('historial')"><span>📊</span>Historial</button>
+  <button data-v="datos" onclick="ir('datos')"><span>💾</span>Datos</button>
+</nav>
+<div id="toast"></div>
+
+<script>
+const KEY = 'mercado_v1';
+let S = cargar();
+let modo = 'total';
+let modoImport = 'merge';
+
+function cargar(){
+  try{
+    const d = JSON.parse(localStorage.getItem(KEY));
+    if(d && d.compras) return Object.assign({compras:[],salidas:[],externos:[],pendientes:[],listas:[],actual:null}, d);
+  }catch(e){}
+  return {compras:[],salidas:[],externos:[],pendientes:[],listas:[],actual:null};
+}
+function guardar(){ localStorage.setItem(KEY, JSON.stringify(S)); render(); }
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,6);
+const $ = id => document.getElementById(id);
+const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money = n => 'S/ ' + (Number(n)||0).toFixed(2);
+const hoyISO = () => { const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); };
+const fechaCorta = iso => { if(!iso) return ''; const [y,m,d]=iso.split('-').map(Number); return new Date(y,m-1,d).toLocaleDateString('es-PE',{day:'2-digit',month:'short'}); };
+const norm = s => String(s||'').trim().toLowerCase();
+const cap = s => { s=String(s||'').trim(); return s.charAt(0).toUpperCase()+s.slice(1); };
+function toast(t){ const e=$('toast'); e.textContent=t; e.classList.add('show'); clearTimeout(toast.t); toast.t=setTimeout(()=>e.classList.remove('show'),2200); }
+
+/* ---------- Salidas ---------- */
+function salidaActual(){
+  let s = S.salidas.find(x => x.id === S.actual && !x.cerrada);
+  if(!s){
+    s = {id:uid(), fecha:hoyISO(), presupuesto:0, cerrada:false};
+    S.salidas.push(s); S.actual = s.id;
+  }
+  return s;
+}
+function nuevaSalida(){
+  const p = parseFloat($('presInput').value);
+  const act = S.salidas.find(x => x.id === S.actual && !x.cerrada);
+  if(act && (S.compras.some(c=>c.salidaId===act.id) || S.externos.some(e=>e.salidaId===act.id))){
+    if(!confirm('¿Cerrar la salida actual y empezar una nueva?')) return;
+  }
+  if(act) act.cerrada = true;
+  const s = {id:uid(), fecha:hoyISO(), presupuesto:isNaN(p)?0:p, cerrada:false};
+  S.salidas.push(s); S.actual = s.id;
+  $('presInput').value = isNaN(p)?'':p;
+  guardar(); toast('Nueva salida');
+}
+$('presInput').addEventListener('input', e => {
+  const s = salidaActual(); s.presupuesto = parseFloat(e.target.value)||0;
+  localStorage.setItem(KEY, JSON.stringify(S)); renderResumen();
+});
+function totales(id){
+  const g = S.compras.filter(c=>c.salidaId===id).reduce((a,c)=>a+c.total,0);
+  const e = S.externos.filter(c=>c.salidaId===id).reduce((a,c)=>a+c.monto,0);
+  const s = S.salidas.find(x=>x.id===id);
+  const p = s ? s.presupuesto : 0;
+  return {gastado:g, externo:e, presupuesto:p, queda:p-g-e};
+}
+
+/* ---------- Productos y precios ---------- */
+function productos(){
+  const m = {};
+  S.compras.forEach(c => { const k=norm(c.producto); if(!m[k]) m[k]={n:cap(c.producto),c:0,t:0}; m[k].c++; m[k].t=Math.max(m[k].t,c.ts); });
+  return Object.values(m).sort((a,b)=>b.t-a.t);
+}
+function ultima(prod, antesDe){
+  const k = norm(prod);
+  const l = S.compras.filter(c => norm(c.producto)===k && (antesDe==null || c.ts<antesDe)).sort((a,b)=>b.ts-a.ts);
+  return l[0] || null;
+}
+function comparar(nTotal, nPkg, prev){
+  let a,b,u;
+  if(nPkg!=null && prev.pkg!=null){ a=nPkg; b=prev.pkg; u='/kg'; }
+  else if(nTotal!=null){ a=nTotal; b=prev.total; u=' total'; }
+  else return null;
+  const dif=a-b, pct=b? dif/b*100 : 0;
+  return {a,b,u,dif,pct};
+}
+function flecha(c){
+  if(!c || Math.abs(c.dif)<0.005) return '<span class="badge">= igual</span>';
+  return c.dif>0 ? `<span class="sube">▲ +${c.dif.toFixed(2)} (${c.pct.toFixed(0)}%)</span>` : `<span class="baja">▼ ${c.dif.toFixed(2)} (${c.pct.toFixed(0)}%)</span>`;
+}
+
+/* ---------- Formulario ---------- */
+function setModo(m){
+  modo = m;
+  $('mTotal').classList.toggle('on', m==='total'); $('mKg').classList.toggle('on', m==='kg');
+  $('lblPrecio').textContent = m==='total' ? 'Precio total (S/)' : 'Precio por kg (S/)';
+  updateHint();
+}
+function onProd(){
+  const q = norm($('producto').value), box = $('sug');
+  const ps = productos().filter(p => !q || norm(p.n).includes(q)).slice(0,30);
+  let h = ps.map(p=>`<div onclick="elegir('${esc(p.n).replace(/'/g,"\\'")}')">${esc(p.n)}</div>`).join('');
+  if(q && !productos().some(p=>norm(p.n)===q)) h += `<div class="nuevo" onclick="elegir('${esc(cap($('producto').value)).replace(/'/g,"\\'")}')">+ Nuevo: ${esc(cap($('producto').value))}</div>`;
+  box.innerHTML = h; box.classList.toggle('show', !!h);
+  updateHint();
+}
+function elegir(n){ $('producto').value=n; $('sug').classList.remove('show'); updateHint(); $('peso').focus(); }
+document.addEventListener('click', e => { if(!e.target.closest('#producto') && !e.target.closest('#sug')) $('sug').classList.remove('show'); });
+
+function valoresForm(){
+  const peso = parseFloat($('peso').value); const pr = parseFloat($('precio').value);
+  const p = isNaN(peso)||peso<=0 ? null : peso;
+  if(isNaN(pr)) return {peso:p,total:null,pkg:null};
+  if(modo==='kg') return {peso:p, total:p? pr*p : null, pkg:pr};
+  return {peso:p, total:pr, pkg:p? pr/p : null};
+}
+function updateHint(){
+  const h=$('hint'), name=$('producto').value.trim();
+  if(!name){ h.classList.remove('show'); return; }
+  const prev = ultima(name);
+  const v = valoresForm();
+  let t='';
+  if(!prev){ t = '🆕 Primera vez que anotas este producto.'; }
+  else{
+    t = `Última vez (${fechaCorta(prev.fecha)}): <b>${money(prev.total)}</b>` + (prev.peso? ` por ${prev.peso} kg (<b>${money(prev.pkg)}/kg</b>)` : '');
+    const c = comparar(v.total, v.pkg, prev);
+    if(c) t += `<br>Ahora: ${money(c.a)}${c.u} ${flecha(c)}`;
+  }
+  if(modo==='kg' && v.pkg!=null && v.peso==null) t += '<br>⚠ Pon el peso para calcular el total.';
+  if(v.total!=null && v.peso) t += `<br>Total a pagar: <b>${money(v.total)}</b>`;
+  h.innerHTML=t; h.classList.add('show');
+}
+function agregarCompra(){
+  const name = cap($('producto').value);
+  if(!name){ toast('Falta el producto'); return; }
+  const v = valoresForm();
+  if(v.total==null){ toast(modo==='kg' ? 'Pon precio por kg y el peso' : 'Falta el precio'); return; }
+  const s = salidaActual();
+  S.compras.push({id:uid(), ts:Date.now(), fecha:hoyISO(), salidaId:s.id, producto:name, peso:v.peso, total:+v.total.toFixed(2), pkg:v.peso? +(v.total/v.peso).toFixed(2) : null});
+  const k = norm(name);
+  S.pendientes.forEach(p => { if(norm(p.texto)===k) p.hecho=true; });
+  S.listas.filter(l=>l.fecha===hoyISO()).forEach(l=>l.items.forEach(i=>{ const t=norm(i.texto); if(t===k || t.startsWith(k+' ')) i.hecho=true; }));
+  ['producto','peso','precio'].forEach(i=>$(i).value='');
+  $('hint').classList.remove('show');
+  guardar(); toast('Agregado: '+name); $('producto').focus();
+}
+function borrarCompra(id){ if(confirm('¿Borrar esta compra?')){ S.compras=S.compras.filter(c=>c.id!==id); guardar(); } }
+
+/* ---------- Externos ---------- */
+function agregarExterno(){
+  const d=$('extDesc').value.trim(), m=parseFloat($('extMonto').value);
+  if(!d || isNaN(m)){ toast('Falta descripción o monto'); return; }
+  const s=salidaActual();
+  S.externos.push({id:uid(), ts:Date.now(), fecha:hoyISO(), salidaId:s.id, desc:d, monto:m});
+  $('extDesc').value=''; $('extMonto').value='';
+  guardar(); toast('Gasto externo anotado');
+}
+function borrarExterno(id){ if(confirm('¿Borrar?')){ S.externos=S.externos.filter(e=>e.id!==id); guardar(); } }
+function marcarRepuesto(id){ const e=S.externos.find(x=>x.id===id); if(e){ e.repuesto=!e.repuesto; guardar(); } }
+
+/* ---------- Pendientes ---------- */
+function agregarPend(){
+  const t=$('pendTxt').value.trim(); if(!t) return;
+  S.pendientes.push({id:uid(), texto:cap(t), hecho:false}); $('pendTxt').value=''; guardar();
+}
+function togglePendItem(id){ const p=S.pendientes.find(x=>x.id===id); if(p){p.hecho=!p.hecho; guardar();} }
+function borrarPend(id){ S.pendientes=S.pendientes.filter(p=>p.id!==id); guardar(); }
+function limpiarHechos(){ S.pendientes=S.pendientes.filter(p=>!p.hecho); guardar(); }
+function comprarPend(id){ const p=S.pendientes.find(x=>x.id===id); if(!p) return; $('panelPend').classList.remove('abierto'); ir('comprar'); $('producto').value=p.texto; updateHint(); $('peso').focus(); }
+function togglePend(){ $('panelPend').classList.toggle('abierto'); }
+
+/* ---------- Navegación ---------- */
+function ir(v){
+  document.querySelectorAll('.vista').forEach(e=>e.classList.toggle('on', e.id==='v-'+v));
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on', b.dataset.v===v));
+  window.scrollTo(0,0);
+}
+
+/* ---------- Render ---------- */
+function renderResumen(){
+  const s = S.salidas.find(x=>x.id===S.actual && !x.cerrada);
+  const t = s ? totales(s.id) : {gastado:0,externo:0,presupuesto:0,queda:0};
+  $('rPres').textContent=money(t.presupuesto); $('rGast').textContent=money(t.gastado);
+  $('rExt').textContent=money(t.externo); $('rQueda').textContent=money(t.queda);
+  $('rQueda').style.color = t.queda<0 ? '#ffd2c6' : '#fff';
+}
+function render(){
+  renderResumen();
+  const s = S.salidas.find(x=>x.id===S.actual && !x.cerrada);
+  $('salidaFecha').textContent = s ? fechaCorta(s.fecha) : 'sin iniciar';
+  if(document.activeElement!==$('presInput')) $('presInput').value = s && s.presupuesto ? s.presupuesto : '';
+
+  // compras
+  const cs = s ? S.compras.filter(c=>c.salidaId===s.id).sort((a,b)=>b.ts-a.ts) : [];
+  $('listaCompras').innerHTML = cs.length ? cs.map(c=>{
+    const prev = ultima(c.producto, c.ts);
+    const cmp = prev ? comparar(c.total, c.pkg, prev) : null;
+    return `<div class="item"><div><div class="n">${esc(c.producto)}</div>
+      <div class="s">${c.peso? c.peso+' kg · '+money(c.pkg)+'/kg' : 'sin peso'}${prev? ' · antes '+(cmp&&cmp.u==='/kg'? money(prev.pkg)+'/kg' : money(prev.total)) : ' · nuevo'}</div></div>
+      <div class="monto">${money(c.total)}<div class="s">${prev? flecha(cmp):''}</div></div>
+      <button class="rojo chico" onclick="borrarCompra('${c.id}')">✕</button></div>`;
+  }).join('') : '<div class="vacio">Aún no hay compras en esta salida</div>';
+
+  // externos
+  const es = s ? S.externos.filter(e=>e.salidaId===s.id).sort((a,b)=>b.ts-a.ts) : [];
+  $('extTotal').textContent = money(es.reduce((a,e)=>a+e.monto,0));
+  $('listaExt').innerHTML = es.length ? es.map(e=>`<div class="item"><div><div class="n">${esc(e.desc)}</div><div class="s">${fechaCorta(e.fecha)}${e.repuesto?' · repuesto ✓':''}</div></div>
+    <div class="monto">${money(e.monto)}</div><button class="sec chico" onclick="marcarRepuesto('${e.id}')">${e.repuesto?'↩':'Repuesto'}</button><button class="rojo chico" onclick="borrarExterno('${e.id}')">✕</button></div>`).join('') : '<div class="vacio">Sin gastos externos</div>';
+  const pend = S.externos.filter(e=>!e.repuesto);
+  const totPend = pend.reduce((a,e)=>a+e.monto,0);
+  $('reponer').innerHTML = `<div class="item"><div class="n">Falta reponer al mercado</div><div class="monto ${totPend?'sube':''}">${money(totPend)}</div></div>` +
+    (pend.length? `<div class="s" style="color:var(--mute);font-size:12px">${pend.length} gasto(s) sin marcar como repuesto</div>`:'');
+
+  // pendientes
+  const ps = S.pendientes.slice().sort((a,b)=>a.hecho-b.hecho);
+  $('cntPend').textContent = S.pendientes.filter(p=>!p.hecho).length;
+  $('listaPend').innerHTML = ps.length ? ps.map(p=>`<div class="chk ${p.hecho?'ok':''}"><input type="checkbox" ${p.hecho?'checked':''} onchange="togglePendItem('${p.id}')"><span>${esc(p.texto)}</span>
+    ${p.hecho?'':`<button class="sec chico" onclick="comprarPend('${p.id}')">Comprar</button>`}<button class="rojo chico" onclick="borrarPend('${p.id}')">✕</button></div>`).join('') : '<div class="vacio">Nada pendiente</div>';
+
+  renderListas();
+  renderHistorial();
+  updateHint();
+}
+
+/* ---------- Listas de compras por fecha ---------- */
+function diasHasta(iso){
+  const [y,m,d]=iso.split('-').map(Number), h=new Date();
+  return Math.round((new Date(y,m-1,d) - new Date(h.getFullYear(),h.getMonth(),h.getDate()))/864e5);
+}
+function etiquetaDias(n){ return n===0?'Hoy':n===1?'Mañana':n===-1?'Ayer':n>0?'En '+n+' días':'Hace '+(-n)+' días'; }
+function crearLista(){
+  const f=$('listaFecha').value; if(!f){ toast('Elige la fecha'); return; }
+  const l={id:uid(), fecha:f, nombre:$('listaNombre').value.trim(), items:[]};
+  S.listas.push(l); $('listaNombre').value=''; guardar(); toast('Lista creada');
+  setTimeout(()=>{ const i=$('li-'+l.id); if(i) i.focus(); },50);
+}
+function borrarLista(id){ if(confirm('¿Borrar esta lista?')){ S.listas=S.listas.filter(l=>l.id!==id); guardar(); } }
+function agregarItem(lid){
+  const l=S.listas.find(x=>x.id===lid), inp=$('li-'+lid); if(!l||!inp) return;
+  const t=inp.value.trim(); if(!t) return;
+  l.items.push({id:uid(), texto:cap(t), hecho:false}); guardar();
+  setTimeout(()=>{ const i=$('li-'+lid); if(i) i.focus(); },30);
+}
+function toggleItem(lid,iid){ const l=S.listas.find(x=>x.id===lid); const i=l&&l.items.find(x=>x.id===iid); if(i){ i.hecho=!i.hecho; guardar(); } }
+function borrarItem(lid,iid){ const l=S.listas.find(x=>x.id===lid); if(l){ l.items=l.items.filter(x=>x.id!==iid); guardar(); } }
+function comprarItem(lid,iid){
+  const l=S.listas.find(x=>x.id===lid); const i=l&&l.items.find(x=>x.id===iid); if(!i) return;
+  ir('comprar'); $('producto').value=i.texto; updateHint(); $('peso').focus();
+}
+function filasItems(l, compacto){
+  return l.items.slice().sort((a,b)=>a.hecho-b.hecho).map(i=>`<div class="chk ${i.hecho?'ok':''}"><input type="checkbox" ${i.hecho?'checked':''} onchange="toggleItem('${l.id}','${i.id}')"><span>${esc(i.texto)}</span>
+    ${i.hecho?'':`<button class="sec chico" onclick="comprarItem('${l.id}','${i.id}')">Comprar</button>`}${compacto?'':`<button class="rojo chico" onclick="borrarItem('${l.id}','${i.id}')">✕</button>`}</div>`).join('') || '<div class="vacio">Lista vacía</div>';
+}
+function htmlLista(l){
+  const n=diasHasta(l.fecha), hechos=l.items.filter(i=>i.hecho).length;
+  return `<div class="card"><div class="top"><h2>${esc(l.nombre||fechaCorta(l.fecha))} <span class="badge ${n<0?'r':''}">${etiquetaDias(n)} · ${fechaCorta(l.fecha)}</span></h2><button class="rojo chico" onclick="borrarLista('${l.id}')">✕</button></div>
+    <div class="fila"><input id="li-${l.id}" placeholder="Agregar a la lista..." onkeydown="if(event.key==='Enter')agregarItem('${l.id}')"><button style="flex:0 0 auto" onclick="agregarItem('${l.id}')">+</button></div>
+    <div class="s" style="font-size:12px;color:var(--mute);margin-top:6px">${hechos}/${l.items.length} comprados</div>
+    <div style="margin-top:4px">${filasItems(l,false)}</div></div>`;
+}
+function renderListas(){
+  const hoy=hoyISO();
+  const prox=S.listas.filter(l=>l.fecha>=hoy).sort((a,b)=>a.fecha<b.fecha?-1:1);
+  const pas=S.listas.filter(l=>l.fecha<hoy).sort((a,b)=>a.fecha<b.fecha?1:-1);
+  let h = prox.length ? prox.map(htmlLista).join('') : '<div class="card"><div class="vacio">No hay listas próximas. Crea una arriba.</div></div>';
+  if(pas.length) h += `<details class="card"><summary>Listas anteriores (${pas.length})</summary>${pas.map(htmlLista).join('')}</details>`;
+  const foco=document.activeElement && document.activeElement.id;
+  $('listasCont').innerHTML=h;
+  if(foco && foco.startsWith('li-') && $(foco)) $(foco).focus();
+
+  const hoyL=S.listas.filter(l=>l.fecha===hoy && l.items.length);
+  $('cardHoy').style.display = hoyL.length ? 'block' : 'none';
+  $('listaHoy').innerHTML = hoyL.map(l=>`${hoyL.length>1||l.nombre?`<div class="s" style="font-size:12px;color:var(--mute);margin-top:6px">${esc(l.nombre||'Lista')}</div>`:''}${filasItems(l,true)}`).join('');
+}
+function statsProductos(){
+  const m={};
+  S.compras.slice().sort((a,b)=>a.ts-b.ts).forEach(c=>{
+    const k=norm(c.producto); const o=m[k]||(m[k]={nombre:cap(c.producto),veces:0,kg:0,gasto:0,pk:[],ult:null,penult:null});
+    o.veces++; o.gasto+=c.total; if(c.peso) o.kg+=c.peso; if(c.pkg!=null) o.pk.push(c.pkg);
+    o.penult=o.ult; o.ult=c;
+  });
+  return Object.values(m).sort((a,b)=>a.nombre.localeCompare(b.nombre));
+}
+function renderHistorial(){
+  const ps = statsProductos();
+  $('tPrecios').innerHTML = ps.length ? '<tr><th>Producto</th><th>Último</th><th>Antes</th><th>Cambio</th><th>Veces</th></tr>' + ps.map(o=>{
+    const u=o.ult, p=o.penult;
+    const c = p ? comparar(u.total,u.pkg,p) : null;
+    const val = c&&c.u==='/kg' ? money(u.pkg)+'/kg' : money(u.total);
+    const ant = p ? (c&&c.u==='/kg' ? money(p.pkg)+'/kg' : money(p.total)) : '—';
+    return `<tr><td>${esc(o.nombre)}</td><td>${val}</td><td>${ant}</td><td>${p?flecha(c):'—'}</td><td>${o.veces}</td></tr>`;
+  }).join('') : '<tr><td class="vacio">Sin datos todavía</td></tr>';
+
+  const ss = S.salidas.slice().sort((a,b)=>b.fecha.localeCompare(a.fecha)||0).reverse().sort((a,b)=>b.fecha<a.fecha?-1:b.fecha>a.fecha?1:0);
+  $('listaSalidas').innerHTML = ss.length ? ss.map(s=>{
+    const t=totales(s.id), cs=S.compras.filter(c=>c.salidaId===s.id), es=S.externos.filter(e=>e.salidaId===s.id);
+    return `<details><summary>${fechaCorta(s.fecha)} · gastó ${money(t.gastado)} de ${money(t.presupuesto)} ${s.id===S.actual&&!s.cerrada?'<span class="badge">actual</span>':''}</summary>
+      <div class="s" style="font-size:13px;margin-bottom:6px">Externo: ${money(t.externo)} · Queda: <b class="${t.queda<0?'sube':''}">${money(t.queda)}</b></div>
+      ${cs.map(c=>`<div class="item"><div>${esc(c.producto)}<div class="s">${c.peso?c.peso+' kg':'sin peso'}</div></div><div class="monto">${money(c.total)}</div></div>`).join('')}
+      ${es.map(e=>`<div class="item"><div>💸 ${esc(e.desc)}</div><div class="monto">${money(e.monto)}</div></div>`).join('')}
+    </details>`;
+  }).join('') : '<div class="vacio">Sin salidas</div>';
+}
+
+/* ---------- Exportar ---------- */
+function bajar(blob, nombre){
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=nombre; document.body.appendChild(a); a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);
+}
+function exportJSON(){ bajar(new Blob([JSON.stringify(S,null,2)],{type:'application/json'}), 'mercado-'+hoyISO()+'.json'); toast('JSON descargado'); }
+function exportXLSX(){
+  if(typeof XLSX==='undefined'){ toast('Excel necesita internet la primera vez'); return; }
+  const wb = XLSX.utils.book_new();
+  const nomSal = id => { const s=S.salidas.find(x=>x.id===id); return s? s.fecha : ''; };
+  const add = (nombre, filas, anchos) => { const ws=XLSX.utils.aoa_to_sheet(filas); ws['!cols']=anchos.map(w=>({wch:w})); XLSX.utils.book_append_sheet(wb, ws, nombre); };
+
+  const gT = S.compras.reduce((a,c)=>a+c.total,0), eT=S.externos.reduce((a,e)=>a+e.monto,0), pT=S.salidas.reduce((a,s)=>a+s.presupuesto,0);
+  const rep = S.externos.filter(e=>!e.repuesto).reduce((a,e)=>a+e.monto,0);
+  const res = [['RESUMEN DE MERCADO'],['Generado', hoyISO()],[],
+    ['Salidas al mercado', S.salidas.length],['Presupuesto total (S/)', +pT.toFixed(2)],['Gastado en mercado (S/)', +gT.toFixed(2)],
+    ['Gastos externos (S/)', +eT.toFixed(2)],['Por reponer (S/)', +rep.toFixed(2)],['Compras registradas', S.compras.length],[],
+    ['POR SALIDA'],['Fecha','Presupuesto','Gastado','Externo','Queda']];
+  S.salidas.slice().sort((a,b)=>a.fecha<b.fecha?-1:1).forEach(s=>{ const t=totales(s.id); res.push([s.fecha, s.presupuesto, +t.gastado.toFixed(2), +t.externo.toFixed(2), +t.queda.toFixed(2)]); });
+  add('Resumen', res, [26,16,14,14,14]);
+
+  const pr = [['Producto','Veces comprado','Kg totales','Gasto total (S/)','Último S/kg','Mín S/kg','Máx S/kg','Prom S/kg','Último total (S/)','Última fecha']];
+  statsProductos().forEach(o=>{ const pk=o.pk; pr.push([o.nombre,o.veces,+o.kg.toFixed(2),+o.gasto.toFixed(2), o.ult.pkg??'', pk.length?Math.min(...pk):'', pk.length?Math.max(...pk):'', pk.length?+(pk.reduce((a,b)=>a+b,0)/pk.length).toFixed(2):'', o.ult.total, o.ult.fecha]); });
+  add('Precios por producto', pr, [22,14,12,16,12,10,10,10,16,14]);
+
+  const cp=[['ID','Fecha','Producto','Peso (kg)','Total (S/)','S/kg','ID salida']];
+  S.compras.slice().sort((a,b)=>a.ts-b.ts).forEach(c=>cp.push([c.id,c.fecha,c.producto,c.peso??'',c.total,c.pkg??'',c.salidaId]));
+  add('Compras', cp, [12,12,22,10,12,10,12]);
+
+  const sl=[['ID','Fecha','Presupuesto (S/)','Gastado (S/)','Externo (S/)','Queda (S/)','Cerrada']];
+  S.salidas.forEach(s=>{const t=totales(s.id); sl.push([s.id,s.fecha,s.presupuesto,+t.gastado.toFixed(2),+t.externo.toFixed(2),+t.queda.toFixed(2),s.cerrada?'sí':'no']);});
+  add('Salidas', sl, [12,12,16,14,14,12,10]);
+
+  const ex=[['ID','Fecha','Descripción','Monto (S/)','Repuesto','ID salida']];
+  S.externos.forEach(e=>ex.push([e.id,e.fecha,e.desc,e.monto,e.repuesto?'sí':'no',e.salidaId]));
+  add('Gastos externos', ex, [12,12,30,12,10,12]);
+
+  const pd=[['ID','Pendiente','Hecho']];
+  S.pendientes.forEach(p=>pd.push([p.id,p.texto,p.hecho?'sí':'no']));
+  add('Pendientes', pd, [12,30,8]);
+
+  const li=[['ID lista','Fecha','Nombre','ID item','Producto','Comprado']];
+  S.listas.slice().sort((a,b)=>a.fecha<b.fecha?-1:1).forEach(l=>{
+    if(!l.items.length) li.push([l.id,l.fecha,l.nombre||'','','','']);
+    l.items.forEach(i=>li.push([l.id,l.fecha,l.nombre||'',i.id,i.texto,i.hecho?'sí':'no']));
+  });
+  add('Listas de compras', li, [12,12,24,12,30,10]);
+
+  XLSX.writeFile(wb, 'mercado-'+hoyISO()+'.xlsx'); toast('Excel descargado');
+}
+
+/* ---------- Importar ---------- */
+function pedirArchivo(m){ modoImport=m; $('archivo').value=''; $('archivo').click(); }
+function importar(inp){
+  const f=inp.files[0]; if(!f) return;
+  if(modoImport==='replace' && !confirm('Esto reemplaza TODO lo que hay aquí. ¿Seguir?')) return;
+  const rd=new FileReader();
+  if(/\.json$/i.test(f.name)){
+    rd.onload=()=>{ try{ aplicar(JSON.parse(rd.result)); }catch(e){ toast('JSON no válido'); } };
+    rd.readAsText(f);
+  }else{
+    if(typeof XLSX==='undefined'){ toast('Excel necesita internet'); return; }
+    rd.onload=()=>{ try{ aplicar(leerXLSX(rd.result)); }catch(e){ toast('No pude leer el Excel'); } };
+    rd.readAsArrayBuffer(f);
+  }
+}
+function leerXLSX(buf){
+  const wb=XLSX.read(buf,{type:'array'}); const g=n=>wb.Sheets[n]?XLSX.utils.sheet_to_json(wb.Sheets[n]):[];
+  const n=v=>(v===''||v==null)?null:Number(v);
+  return {
+    compras:g('Compras').map(r=>({id:String(r['ID']),ts:new Date(r['Fecha']).getTime()||Date.now(),fecha:r['Fecha'],producto:r['Producto'],peso:n(r['Peso (kg)']),total:Number(r['Total (S/)']),pkg:n(r['S/kg']),salidaId:String(r['ID salida'])})),
+    salidas:g('Salidas').map(r=>({id:String(r['ID']),fecha:r['Fecha'],presupuesto:Number(r['Presupuesto (S/)'])||0,cerrada:r['Cerrada']==='sí'})),
+    externos:g('Gastos externos').map(r=>({id:String(r['ID']),ts:new Date(r['Fecha']).getTime()||Date.now(),fecha:r['Fecha'],desc:r['Descripción'],monto:Number(r['Monto (S/)']),repuesto:r['Repuesto']==='sí',salidaId:String(r['ID salida'])})),
+    pendientes:g('Pendientes').map(r=>({id:String(r['ID']),texto:r['Pendiente'],hecho:r['Hecho']==='sí'})),
+    listas:(()=>{ const m={}; g('Listas de compras').forEach(r=>{
+      const id=String(r['ID lista']); const l=m[id]||(m[id]={id,fecha:r['Fecha'],nombre:r['Nombre']||'',items:[]});
+      if(r['Producto']) l.items.push({id:String(r['ID item']),texto:r['Producto'],hecho:r['Comprado']==='sí'});
+    }); return Object.values(m); })()
+  };
+}
+function aplicar(d){
+  if(!d || typeof d!=='object'){ toast('Archivo no válido'); return; }
+  const lista=k=>Array.isArray(d[k])?d[k]:[];
+  if(modoImport==='replace'){
+    S={compras:lista('compras'),salidas:lista('salidas'),externos:lista('externos'),pendientes:lista('pendientes'),listas:lista('listas'),actual:d.actual||null};
+  }else{
+    ['compras','salidas','externos','pendientes','listas'].forEach(k=>{
+      const ids=new Set(S[k].map(x=>x.id)); lista(k).forEach(x=>{ if(!ids.has(x.id)) S[k].push(x); });
+    });
+  }
+  guardar(); toast('Datos importados');
+}
+function borrarTodo(){
+  if(confirm('¿Borrar todos los datos? Esto no se puede deshacer.') && confirm('¿Seguro? Descarga el JSON antes si dudas.')){
+    S={compras:[],salidas:[],externos:[],pendientes:[],listas:[],actual:null}; guardar(); toast('Datos borrados');
+  }
+}
+
+$('listaFecha').value = hoyISO();
+render();
+</script>
+</body>
+</html>

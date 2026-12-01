@@ -1,0 +1,541 @@
+{
+  "compras": [
+    {
+      "id": "compra-20261103-001",
+      "ts": 1793664000000,
+      "fecha": "2026-11-03",
+      "salidaId": "salida-20261103",
+      "producto": "Pollo (precio no anotado)",
+      "peso": null,
+      "total": 20,
+      "pkg": null
+    },
+    {
+      "id": "compra-20261103-002",
+      "ts": 1793664000000,
+      "fecha": "2026-11-03",
+      "salidaId": "salida-20261103",
+      "producto": "Pimienta",
+      "peso": null,
+      "total": 2,
+      "pkg": null
+    },
+    {
+      "id": "compra-20261103-003",
+      "ts": 1793664000000,
+      "fecha": "2026-11-03",
+      "salidaId": "salida-20261103",
+      "producto": "Paprika",
+      "peso": null,
+      "total": 2,
+      "pkg": null
+    },
+    {
+      "id": "compra-20261103-004",
+      "ts": 1793664000000,
+      "fecha": "2026-11-03",
+      "salidaId": "salida-20261103",
+      "producto": "Ajo",
+      "peso": null,
+      "total": 2,
+      "pkg": null
+    },
+    {
+      "id": "compra-20261103-005",
+      "ts": 1793664000000,
+      "fecha": "2026-11-03",
+      "salidaId": "salida-20261103",
+      "producto": "Kion",
+      "peso": null,
+      "total": 1,
+      "pkg": null
+    },
+    {
+      "id": "compra-20261103-006",
+      "ts": 1793664000000,
+      "fecha": "2026-11-03",
+      "salidaId": "salida-20261103",
+      "producto": "Comino",
+      "peso": null,
+      "total": 1,
+      "pkg": null
+    },
+    {
+      "id": "compra-20261103-007",
+      "ts": 1793664000000,
+      "fecha": "2026-11-03",
+      "salidaId": "salida-20261103",
+      "producto": "Achiote",
+      "peso": null,
+      "total": 1,
+      "pkg": null
+    },
+    {
+      "id": "compra-20261103-008",
+      "ts": 1793664000000,
+      "fecha": "2026-11-03",
+      "salidaId": "salida-20261103",
+      "producto": "Ajinomoto",
+      "peso": null,
+      "total": 1,
+      "pkg": null
+    },
+    {
+      "id": "compra-20261103-009",
+      "ts": 1793664000000,
+      "fecha": "2026-11-03",
+      "salidaId": "salida-20261103",
+      "producto": "Maggi (2 unidades)",
+      "peso": null,
+      "total": 1.5,
+      "pkg": null
+    },
+    {
+      "id": "compra-20261103-010",
+      "ts": 1793664000000,
+      "fecha": "2026-11-03",
+      "salidaId": "salida-20261103",
+      "producto": "Bolsa de Sal (3 unidades)",
+      "peso": null,
+      "total": 5.5,
+      "pkg": null
+    },
+    {
+      "id": "compra-20261103-011",
+      "ts": 1793664000000,
+      "fecha": "2026-11-03",
+      "salidaId": "salida-20261103",
+      "producto": "Zanahoria",
+      "peso": 1,
+      "total": 2.5,
+      "pkg": 2.5
+    },
+    {
+      "id": "compra-20261103-012",
+      "ts": 1793664000000,
+      "fecha": "2026-11-03",
+      "salidaId": "salida-20261103",
+      "producto": "Beterraga (3 unidades)",
+      "peso": null,
+      "total": 1.2,
+      "pkg": null
+    },
+    {
+      "id": "compra-20261103-013",
+      "ts": 1793664000000,
+      "fecha": "2026-11-03",
+      "salidaId": "salida-20261103",
+      "producto": "Palta",
+      "peso": 1,
+      "total": 13,
+      "pkg": 13
+    },
+    {
+      "id": "compra-20261103-014",
+      "ts": 1793664000000,
+      "fecha": "2026-11-03",
+      "salidaId": "salida-20261103",
+      "producto": "Limón",
+      "peso": 0.5,
+      "total": 2,
+      "pkg": 4
+    },
+    {
+      "id": "compra-20261103-016",
+      "ts": 1793664000000,
+      "fecha": "2026-11-03",
+      "salidaId": "salida-20261103",
+      "producto": "Kion chipi, pepinos (2), tomate, cebolla y yuca",
+      "peso": null,
+      "total": 12,
+      "pkg": null
+    },
+    {
+      "id": "compra-20261103-017",
+      "ts": 1793664000000,
+      "fecha": "2026-11-03",
+      "salidaId": "salida-20261103",
+      "producto": "Cebolla china",
+      "peso": null,
+      "total": 2.5,
+      "pkg": null
+    },
+    {
+      "id": "compra-20261103-018",
+      "ts": 1793664000000,
+      "fecha": "2026-11-03",
+      "salidaId": "salida-20261103",
+      "producto": "Culantro (una mano)",
+      "peso": null,
+      "total": 1.5,
+      "pkg": null
+    },
+    {
+      "id": "compra-20261103-019",
+      "ts": 1793664000000,
+      "fecha": "2026-11-03",
+      "salidaId": "salida-20261103",
+      "producto": "Rabanito",
+      "peso": null,
+      "total": 4,
+      "pkg": null
+    },
+    {
+      "id": "compra-20261103-020",
+      "ts": 1793664000000,
+      "fecha": "2026-11-03",
+      "salidaId": "salida-20261103",
+      "producto": "Papa negra",
+      "peso": null,
+      "total": 3,
+      "pkg": null
+    },
+    {
+      "id": "compra-20261103-021",
+      "ts": 1793664000000,
+      "fecha": "2026-11-03",
+      "salidaId": "salida-20261103",
+      "producto": "Papa",
+      "peso": 1.34,
+      "total": 8,
+      "pkg": 5.97
+    },
+    {
+      "id": "compra-20261103-022",
+      "ts": 1793664000000,
+      "fecha": "2026-11-03",
+      "salidaId": "salida-20261103",
+      "producto": "Arroz",
+      "peso": 1,
+      "total": 4,
+      "pkg": 4
+    },
+    {
+      "id": "compra-20261103-023",
+      "ts": 1793664000000,
+      "fecha": "2026-11-03",
+      "salidaId": "salida-20261103",
+      "producto": "Aceituna y yuca (1/4)",
+      "peso": null,
+      "total": 5,
+      "pkg": null
+    },
+    {
+      "id": "compra-20261103-024",
+      "ts": 1793664000000,
+      "fecha": "2026-11-03",
+      "salidaId": "salida-20261103",
+      "producto": "Jaba de huevos",
+      "peso": null,
+      "total": 14,
+      "pkg": null
+    },
+    {
+      "id": "compra-20261103-025",
+      "ts": 1793664000000,
+      "fecha": "2026-11-03",
+      "salidaId": "salida-20261103",
+      "producto": "Sillao",
+      "peso": null,
+      "total": 2,
+      "pkg": null
+    },
+    {
+      "id": "compra-20261103-026",
+      "ts": 1793664000000,
+      "fecha": "2026-11-03",
+      "salidaId": "salida-20261103",
+      "producto": "Aceite de ajonjolí",
+      "peso": null,
+      "total": 7.5,
+      "pkg": null
+    },
+    {
+      "id": "compra-20261103-027",
+      "ts": 1793664000000,
+      "fecha": "2026-11-03",
+      "salidaId": "salida-20261103",
+      "producto": "Salsa de ostión",
+      "peso": null,
+      "total": 10,
+      "pkg": null
+    },
+    {
+      "id": "compra-20261103-028",
+      "ts": 1793664000000,
+      "fecha": "2026-11-10",
+      "salidaId": "salida-20261103",
+      "producto": "Bicarbonato",
+      "peso": null,
+      "total": 2,
+      "pkg": null
+    },
+    {
+      "id": "compra-20261103-029",
+      "ts": 1793664000000,
+      "fecha": "2026-11-10",
+      "salidaId": "salida-20261103",
+      "producto": "Ají amarillo molido (2 unidades)",
+      "peso": null,
+      "total": 2,
+      "pkg": null
+    },
+    {
+      "id": "compra-20261103-030",
+      "ts": 1793664000000,
+      "fecha": "2026-11-10",
+      "salidaId": "salida-20261103",
+      "producto": "Vainita",
+      "peso": null,
+      "total": 2,
+      "pkg": null
+    },
+    {
+      "id": "compra-20261103-031",
+      "ts": 1793664000000,
+      "fecha": "2026-11-10",
+      "salidaId": "salida-20261103",
+      "producto": "Ají amarillo",
+      "peso": null,
+      "total": 1.9,
+      "pkg": null
+    },
+    {
+      "id": "compra-20261103-032",
+      "ts": 1793664000000,
+      "fecha": "2026-11-10",
+      "salidaId": "salida-20261103",
+      "producto": "Aceite",
+      "peso": null,
+      "total": 4.7,
+      "pkg": null
+    },
+    {
+      "id": "compra-20261117-001",
+      "ts": 1794873600000,
+      "fecha": "2026-11-17",
+      "salidaId": "salida-20261117",
+      "producto": "Cafetal (tira de 10)",
+      "peso": null,
+      "total": 17,
+      "pkg": null
+    },
+    {
+      "id": "compra-20261117-002",
+      "ts": 1794873600000,
+      "fecha": "2026-11-17",
+      "salidaId": "salida-20261117",
+      "producto": "Té de cedron",
+      "peso": null,
+      "total": 7,
+      "pkg": null
+    },
+    {
+      "id": "compra-20261117-003",
+      "ts": 1794873600000,
+      "fecha": "2026-11-17",
+      "salidaId": "salida-20261117",
+      "producto": "Maizena, mandioca y kanihuaco (5 de cada uno)",
+      "peso": null,
+      "total": 15,
+      "pkg": null
+    },
+    {
+      "id": "compra-20261117-004",
+      "ts": 1794873600000,
+      "fecha": "2026-11-17",
+      "salidaId": "salida-20261117",
+      "producto": "Api",
+      "peso": null,
+      "total": 3,
+      "pkg": null
+    },
+    {
+      "id": "compra-20261117-005",
+      "ts": 1794873600000,
+      "fecha": "2026-11-17",
+      "salidaId": "salida-20261117",
+      "producto": "Maíz americano",
+      "peso": null,
+      "total": 2,
+      "pkg": null
+    },
+    {
+      "id": "compra-20261117-006",
+      "ts": 1794873600000,
+      "fecha": "2026-11-17",
+      "salidaId": "salida-20261117",
+      "producto": "Rabanito",
+      "peso": null,
+      "total": 2.5,
+      "pkg": null
+    },
+    {
+      "id": "compra-20261117-007",
+      "ts": 1794873600000,
+      "fecha": "2026-11-17",
+      "salidaId": "salida-20261117",
+      "producto": "Papa rosada",
+      "peso": 5,
+      "total": 12.5,
+      "pkg": 2.5
+    },
+    {
+      "id": "compra-20261117-008",
+      "ts": 1794873600000,
+      "fecha": "2026-11-17",
+      "salidaId": "salida-20261117",
+      "producto": "Chuletas (2 unidades)",
+      "peso": null,
+      "total": 11.4,
+      "pkg": null
+    },
+    {
+      "id": "compra-20261117-009",
+      "ts": 1794873600000,
+      "fecha": "2026-11-17",
+      "salidaId": "salida-20261117",
+      "producto": "Pepinillos (5 unidades)",
+      "peso": 1.9,
+      "total": 7.8,
+      "pkg": 4.11
+    },
+    {
+      "id": "compra-20261117-010",
+      "ts": 1794873600000,
+      "fecha": "2026-11-17",
+      "salidaId": "salida-20261117",
+      "producto": "Kion",
+      "peso": null,
+      "total": 1,
+      "pkg": null
+    },
+    {
+      "id": "compra-20261117-011",
+      "ts": 1794873600000,
+      "fecha": "2026-11-17",
+      "salidaId": "salida-20261117",
+      "producto": "Limón",
+      "peso": null,
+      "total": 2,
+      "pkg": null
+    },
+    {
+      "id": "compra-20261117-012",
+      "ts": 1794873600000,
+      "fecha": "2026-11-17",
+      "salidaId": "salida-20261117",
+      "producto": "Palta (5 unidades)",
+      "peso": null,
+      "total": 12.3,
+      "pkg": null
+    },
+    {
+      "id": "compra-20261117-013",
+      "ts": 1794873600000,
+      "fecha": "2026-11-17",
+      "salidaId": "salida-20261117",
+      "producto": "Bolsas",
+      "peso": null,
+      "total": 10,
+      "pkg": null
+    },
+    {
+      "id": "compra-20261117-014",
+      "ts": 1794873600000,
+      "fecha": "2026-11-17",
+      "salidaId": "salida-20261117",
+      "producto": "Jaba de huevos",
+      "peso": null,
+      "total": 14,
+      "pkg": null
+    },
+    {
+      "id": "compra-20261117-015",
+      "ts": 1794873600000,
+      "fecha": "2026-11-17",
+      "salidaId": "salida-20261117",
+      "producto": "Hueso para Connor",
+      "peso": null,
+      "total": 1,
+      "pkg": null
+    },
+    {
+      "id": "compra-20261117-016",
+      "ts": 1794873600000,
+      "fecha": "2026-11-17",
+      "salidaId": "salida-20261117",
+      "producto": "Pollo",
+      "peso": null,
+      "total": 29.5,
+      "pkg": null
+    },
+    {
+      "id": "compra-20261117-017",
+      "ts": 1794873600000,
+      "fecha": "2026-11-17",
+      "salidaId": "salida-20261117",
+      "producto": "Cuello para gatitos",
+      "peso": null,
+      "total": 0.5,
+      "pkg": null
+    },
+    {
+      "id": "compra-20261117-018",
+      "ts": 1794873600000,
+      "fecha": "2026-11-17",
+      "salidaId": "salida-20261117",
+      "producto": "Medio Queso tilsit",
+      "peso": null,
+      "total": 14.5,
+      "pkg": null
+    },
+    {
+      "id": "compra-20261117-019",
+      "ts": 1794873600000,
+      "fecha": "2026-11-17",
+      "salidaId": "salida-20261117",
+      "producto": "Mantequilla",
+      "peso": null,
+      "total": 5.5,
+      "pkg": null
+    },
+    {
+      "id": "compra-20261117-020",
+      "ts": 1794873600000,
+      "fecha": "2026-11-17",
+      "salidaId": "salida-20261117",
+      "producto": "Arroz",
+      "peso": 3,
+      "total": 13.5,
+      "pkg": 4.5
+    }
+  ],
+  "salidas": [
+    {
+      "id": "salida-20261103",
+      "fecha": "2026-11-03",
+      "presupuesto": 0,
+      "cerrada": true
+    },
+    {
+      "id": "salida-20261117",
+      "fecha": "2026-11-17",
+      "presupuesto": 0,
+      "cerrada": true
+    }
+  ],
+  "externos": [
+    {
+      "id": "externo-20261103-001",
+      "ts": 1793664000000,
+      "fecha": "2026-11-03",
+      "salidaId": "salida-20261103",
+      "desc": "Pasaje Monis",
+      "monto": 5,
+      "repuesto": false
+    }
+  ],
+  "pendientes": [],
+  "actual": null
+}
